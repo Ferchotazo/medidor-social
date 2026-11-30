@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+  body { width: 400px; }
+  .red { display: flex; gap: 10px; align-items: center; }
+  .red .logo { width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; flex: none; }
+  .nums { display: flex; gap: 16px; margin-left: auto; text-align: center; }
+  .nums b { display: block; font-size: 17px; }
+  .post { padding: 6px 0; border-top: 1px solid var(--line); font-size: 12px; }
+  .post a { text-decoration: none; }
+  .compartir { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .compartir a { text-align: center; text-decoration: none; color: var(--text); }
+  .buscar { display: flex; flex-wrap: wrap; gap: 6px; }
+  .buscar a { font-size: 12px; }
+</style></head>
+<body>
+  <header><h1>📊 Medidor Social</h1></header>
+  <main>
+    <div class="row" style="margin-bottom:8px"><input type="url" id="url"><button id="medir" class="primary">Medir</button></div>
+    <div class="card"><div class="red"><div class="logo" style="background:#ff4500">r/</div><div><b>Reddit</b><div class="muted small" id="rEstado">Buscando…</div></div>
+      <div class="nums"><div><b id="rPosts">–</b><span class="muted small">posts</span></div><div><b id="rVotos">–</b><span class="muted small">votos</span></div><div><b id="rCom">–</b><span class="muted small">coment.</span></div></div></div>
+      <div id="rLista"></div></div>
+    <div class="card"><div class="red"><div class="logo" style="background:#ff6600">Y</div><div><b>Hacker News</b><div class="muted small" id="hEstado">Buscando…</div></div>
+      <div class="nums"><div><b id="hPosts">–</b><span class="muted small">posts</span></div><div><b id="hVotos">–</b><span class="muted small">puntos</span></div><div><b id="hCom">–</b><span class="muted small">coment.</span></div></div></div>
+      <div id="hLista"></div></div>
+    <h2>Buscar menciones en</h2>
+    <div class="card buscar" id="buscar"></div>
+    <h2>Compartir</h2>
+    <div class="compartir" id="compartir"></div>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
